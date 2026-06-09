@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Korean Master | WY</title>
+<style>
+/*
+====================================================
+Korean Master 韩语学习网站
+Created by WY
+Copyright © 2026 WY Studio
+All Rights Reserved
+====================================================
+*/
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#64748b;
+  --primary:#4f67ff;
+  --secondary:#8e7dff;
+  --sidebar:#071226;
+  --border:#e5e7eb;
+}
+.dark{
+  --bg:#0b1120;
+  --card:#111827;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --sidebar:#020617;
+  --border:#1f2937;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Microsoft YaHei",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:250px;
+  background:linear-gradient(180deg,var(--sidebar),#0f1e3a);
+  color:white;
+  padding:24px 16px;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  margin-bottom:26px;
+}
+.logo span{color:#7c9cff}
+.menu-title{
+  font-size:13px;
+  color:#94a3b8;
+  margin:22px 0 10px;
+}
+.menu-item{
+  padding:12px 14px;
+  border-radius:12px;
+  margin-bottom:8px;
+  cursor:pointer;
+  color:#dbeafe;
+}
+.menu-item:hover,.menu-item.active{
+  background:var(--primary);
+  color:white;
+}
+.main{
+  flex:1;
+  padding:24px;
+}
+.topbar{
+  background:var(--card);
+  border-radius:18px;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  margin-bottom:24px;
+}
+.nav a{
+  margin-right:16px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:700;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+select,button{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.primary-btn{
+  background:var(--primary);
+  color:white;
+  border:none;
+}
+.hero{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:24px;
+  margin-bottom:24px;
+}
+.banner{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  border-radius:24px;
+  padding:42px;
+  min-height:240px;
+}
+.banner h1{
+  font-size:38px;
+  margin-bottom:14px;
+}
+.banner p{
+  font-size:17px;
+  opacity:.92;
+  margin-bottom:24px;
+}
+.banner button{
+  background:white;
+  color:#4f46e5;
+  border:none;
+  font-weight:800;
+  padding:12px 24px;
+}
+.profile,.card,.list{
+  background:var(--card);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 8px 24px rgba(0,0,0,.05);
+}
+.progress{
+  height:10px;
+  background:var(--border);
+  border-radius:999px;
+  margin:16px 0;
+  overflow:hidden;
+}
+.bar{
+  width:65%;
+  height:100%;
+  background:var(--primary);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.card{
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(79,103,255,.18);
+}
+.card h3{
+  margin-bottom:10px;
+}
+.card p,.list p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+.section-title{
+  font-size:22px;
+  font-weight:800;
+  margin:30px 0 16px;
+}
+.content{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:24px;
+}
+.list-item{
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.list-item:last-child{
+  border-bottom:none;
+}
+.tag{
+  display:inline-block;
+  background:#eef2ff;
+  color:#4f46e5;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12px;
+  margin-top:8px;
+  margin-right:6px;
+}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  padding:28px 0 8px;
+  font-size:13px;
+}
+@media(max-width:1000px){
+  .app{flex-direction:column}
+  .sidebar{width:100%}
+  .topbar{flex-direction:column;align-items:flex-start}
+  .hero,.content{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .main{padding:14px}
+  .banner{padding:28px}
+  .banner h1{font-size:28px}
+  .grid{grid-template-columns:1fr}
+  .nav a{display:inline-block;margin:6px 10px 6px 0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">韩语学习网 <span>Korean Master</span></div>
+    <div class="menu-title">学习模块</div>
+    <div class="menu-item active">首页</div>
+    <div class="menu-item">发音入门</div>
+    <div class="menu-item">初级 TOPIK 1</div>
+    <div class="menu-item">中级 TOPIK 2</div>
+    <div class="menu-item">高级 TOPIK 3-6</div>
+    <div class="menu-item">日常会话</div>
+    <div class="menu-item">TOPIK 考试</div>
+    <div class="menu-title">拓展学习</div>
+    <div class="menu-item">冷门词汇</div>
+    <div class="menu-item">韩语谚语</div>
+    <div class="menu-item">词性学习</div>
+    <div class="menu-item">语法搭配</div>
+    <div class="menu-item">听力训练</div>
+    <div class="menu-item">写作练习</div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="nav">
+        <a href=" ">首页</a >
+        <a href="#">学习路线</a >
+        <a href="#">课程中心</a >
+        <a href="#">单词</a >
+        <a href="#">语法</a >
+        <a href="#">TOPIK</a >
+      </div>
+      <div class="actions">
+        <select id="language">
+          <option value="zh">简体中文</option>
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
+        <select id="voice">
+          <option value="zh-CN">中文语音</option>
+          <option value="en-US">English Voice</option>
+          <option value="ko-KR">한국어 음성</option>
+        </select>
+        <button onclick="speakKorean()">朗读韩语</button>
+        <button onclick="toggleDark()">深色模式</button>
+        <button>登录</button>
+        <button class="primary-btn">注册</button>
+      </div>
+    </div>
+    <section class="hero">
+      <div class="banner">
+        <h1 id="heroTitle">从发音到精通，开启你的韩语之旅！</h1>
+        <p id="heroText">系统学习韩语发音、单词、语法、日常会话与 TOPIK 考试。</p >
+        <button>开始学习 →</button>
+      </div>
+      <div class="profile">
+        <h2>안녕하세요!</h2>
+        <p>当前等级：Lv.12</p >
+        <div class="progress"><div class="bar"></div></div>
+        <p>学习进度：65%</p >
+        <p>连续学习：7 天 🔥</p >
+        <p style="margin-top:14px;color:var(--muted)">WY Edition</p >
+      </div>
+    </section>
+    <div class="grid">
+      <div class="card"><h3>发音入门</h3><p>元音、辅音、收音、连音、紧音系统学习。</p ></div>
+      <div class="card"><h3>初级课程</h3><p>TOPIK 1 词汇、基础语法、简单句型。</p ></div>
+      <div class="card"><h3>中级课程</h3><p>TOPIK 2 阅读、听力、常用表达提升。</p ></div>
+      <div class="card"><h3>高级课程</h3><p>高级语法、长句分析、写作表达。</p ></div>
+      <div class="card"><h3>TOPIK考试</h3><p>真题练习、模拟考试、错题本。</p ></div>
+    </div>
+    <div class="section-title">拓展学习</div>
+    <div class="grid">
+      <div class="card"><h3>冷门词汇</h3><p>教材里少见，但韩国人常用的自然表达。</p ></div>
+      <div class="card"><h3>韩语谚语</h3><p>韩国文化中的常用俗语、成语和谚语。</p ></div>
+      <div class="card"><h3>词性学习</h3><p>名词、动词、形容词、副词、助词分类学习。</p ></div>
+      <div class="card"><h3>语法搭配</h3><p>连接词尾、句型组合、表达搭配系统学习。</p ></div>
+      <div class="card"><h3>AI口语</h3><p>模拟日常、面试、TOPIK口语练习。</p ></div>
+    </div>
+    <div class="content">
+      <div class="list">
+        <h2>今日学习</h2>
+        <div class="list-item">
+          <h3>가다</h3>
+          <p>意思：去 / go</p >
+          <span class="tag">动词</span>
+          <span class="tag">初级</span>
+        </div>
+        <div class="list-item">
+          <h3>-고 싶다</h3>
+          <p>意思：想要做某事，例如 한국에 가고 싶어요.</p >
+          <span class="tag">语法</span>
+          <span class="tag">TOPIK 1</span>
+        </div>
+        <div class="list-item">
+          <h3>가는 말이 고와야 오는 말이 곱다</h3>
+          <p>意思：你说话好听，别人回话也好听。</p >
+          <span class="tag">谚语</span>
+        </div>
+      </div>
+      <div class="list">
+        <h2>学习统计</h2>
+        <div class="list-item"><p>总学习时间：128 小时</p ></div>
+        <div class="list-item"><p>已学单词：1258 个</p ></div>
+        <div class="list-item"><p>已学语法：86 条</p ></div>
+        <div class="list-item"><p>TOPIK目标：3级</p ></div>
+      </div>
+    </div>
+    <footer class="footer">
+      © 2026 Korean Master | Designed & Developed by WY Studio
+    </footer>
+  </main>
+</div>
+<script>
+/*
+Korean Master Learning Platform
+Created by WY
+*/
+const translations = {
+  zh: {
+    title: "从发音到精通，开启你的韩语之旅！",
+    text: "系统学习韩语发音、单词、语法、日常会话与 TOPIK 考试。"
+  },
+  en: {
+    title: "From pronunciation to mastery, start your Korean journey!",
+    text: "Learn Korean pronunciation, vocabulary, grammar, daily conversation and TOPIK."
+  },
+  ko: {
+    title: "발음부터 고급까지, 한국어 학습을 시작하세요!",
+    text: "한국어 발음, 단어, 문법, 일상회화와 TOPIK 시험을 체계적으로 공부하세요."
+  }
+};
+document.getElementById("language").addEventListener("change", function(){
+  const lang = this.value;
+  document.getElementById("heroTitle").innerText = translations[lang].title;
+  document.getElementById("heroText").innerText = translations[lang].text;
+});
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+function speakKorean(){
+  const voiceLang = document.getElementById("voice").value;
+  const text = voiceLang === "ko-KR"
+    ? "안녕하세요. 오늘도 한국어 공부를 시작해 봅시다."
+    : voiceLang === "en-US"
+    ? "Hello. Let's start learning Korean today."
+    : "你好，今天也开始学习韩语吧。";
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = voiceLang;
+  speechSynthesis.speak(utterance);
+}
+console.log(`
+██╗    ██╗██╗   ██╗
+██║    ██║╚██╗ ██╔╝
+██║ █╗ ██║ ╚████╔╝
+██║███╗██║  ╚██╔╝
+╚███╔███╔╝   ██║
+ ╚══╝╚══╝    ╚═╝
+Korean Master
+Created by WY Studio
+© 2026 WY
+`);
+</script>
+</body>
+</html>
