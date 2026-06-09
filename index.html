@@ -3,386 +3,1032 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Korean Master | WY</title>
+<title>HanBridge 韩语之桥 | AI Korean Learning Platform</title>
+
 <style>
-/*
-====================================================
-Korean Master 韩语学习网站
-Created by WY
-Copyright © 2026 WY Studio
-All Rights Reserved
-====================================================
-*/
 :root{
-  --bg:#f5f7fb;
+  --bg:#f6f8fc;
   --card:#ffffff;
   --text:#111827;
   --muted:#64748b;
   --primary:#4f67ff;
-  --secondary:#8e7dff;
-  --sidebar:#071226;
+  --primary2:#8b5cf6;
+  --green:#10b981;
+  --orange:#f59e0b;
+  --red:#ef4444;
   --border:#e5e7eb;
+  --dark:#071226;
 }
-.dark{
-  --bg:#0b1120;
-  --card:#111827;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --sidebar:#020617;
-  --border:#1f2937;
-}
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   font-family:"Microsoft YaHei",Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
+
+body.dark{
+  --bg:#0b1120;
+  --card:#111827;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:#1f2937;
+}
+
+a{text-decoration:none;color:inherit}
+
 .app{display:flex;min-height:100vh}
+
 .sidebar{
   width:250px;
-  background:linear-gradient(180deg,var(--sidebar),#0f1e3a);
+   background:linear-gradient(180deg,#061126,#111f3f);
   color:white;
-  padding:24px 16px;
+  padding:22px 16px;
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  overflow:auto;
 }
+
 .logo{
-  font-size:22px;
-  font-weight:800;
-  margin-bottom:26px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
 }
-.logo span{color:#7c9cff}
+
+.logo-mark{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:22px;
+}
+
+.logo h1{
+  font-size:20px;
+  line-height:1.1;
+}
+
+.logo p{
+  font-size:12px;
+  color:#9fb1d1;
+}
+
 .menu-title{
-  font-size:13px;
   color:#94a3b8;
+  font-size:13px;
   margin:22px 0 10px;
 }
+
 .menu-item{
   padding:12px 14px;
   border-radius:12px;
-  margin-bottom:8px;
-  cursor:pointer;
   color:#dbeafe;
+  margin-bottom:6px;
+  cursor:pointer;
+  transition:.2s;
 }
+
 .menu-item:hover,.menu-item.active{
-  background:var(--primary);
+  background:#4f67ff;
   color:white;
 }
+
 .main{
+  margin-left:250px;
   flex:1;
-  padding:24px;
+  padding:22px;
 }
+
 .topbar{
-  background:var(--card);
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
   border-radius:18px;
-  padding:14px 20px;
+  padding:14px 18px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:16px;
-  box-shadow:0 8px 24px rgba(0,0,0,.06);
-  margin-bottom:24px;
+  gap:18px;
+  position:sticky;
+  top:14px;
+  z-index:10;
 }
-.nav a{
-  margin-right:16px;
-  text-decoration:none;
-  color:var(--text);
+
+body.dark .topbar{background:rgba(17,24,39,.85)}
+
+.nav{
+  display:flex;
+  gap:18px;
   font-weight:700;
+  font-size:14px;
 }
+
 .actions{
   display:flex;
   gap:10px;
-  flex-wrap:wrap;
+  align-items:center;
 }
-select,button{
+
+button,select{
   border:1px solid var(--border);
   background:var(--card);
   color:var(--text);
-  padding:8px 12px;
-  border-radius:10px;
+  border-radius:12px;
+  padding:9px 13px;
   cursor:pointer;
 }
-.primary-btn{
-  background:var(--primary);
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
   color:white;
-  border:none;
-}
-.hero{
-  display:grid;
-  grid-template-columns:2fr 1fr;
-  gap:24px;
-  margin-bottom:24px;
-}
-.banner{
-  background:linear-gradient(135deg,var(--primary),var(--secondary));
-  color:white;
-  border-radius:24px;
-  padding:42px;
-  min-height:240px;
-}
-.banner h1{
-  font-size:38px;
-  margin-bottom:14px;
-}
-.banner p{
-  font-size:17px;
-  opacity:.92;
-  margin-bottom:24px;
-}
-.banner button{
-  background:white;
-  color:#4f46e5;
   border:none;
   font-weight:800;
-  padding:12px 24px;
 }
-.profile,.card,.list{
-  background:var(--card);
-  border-radius:22px;
-  padding:24px;
-  box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+.hero{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:1.75fr 1fr;
+  gap:22px;
 }
-.progress{
-  height:10px;
-  background:var(--border);
-  border-radius:999px;
-  margin:16px 0;
+
+.hero-card{
+  border-radius:28px;
+  padding:42px;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 26%),
+    linear-gradient(135deg,#3057ff,#7c3aed);
+  min-height:320px;
+  position:relative;
   overflow:hidden;
 }
-.bar{
-  width:65%;
-  height:100%;
-  background:var(--primary);
+
+.badge{
+  display:inline-flex;
+
+    align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,.17);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  padding:8px 14px;
+  margin-bottom:22px;
+  font-size:13px;
 }
+
+.hero h2{
+  font-size:42px;
+  line-height:1.2;
+  margin-bottom:16px;
+}
+
+.hero p{
+  opacity:.94;
+  font-size:17px;
+  line-height:1.7;
+  margin-bottom:26px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.white-btn{
+  background:white;
+  color:#4f46e5;
+  font-weight:900;
+  border:none;
+}
+
+.ghost-btn{
+  background:rgba(255,255,255,.12);
+  color:white;
+  border:1px solid rgba(255,255,255,.35);
+}
+
+.profile{
+  background:var(--card);
+
+   border:1px solid var(--border);
+  border-radius:28px;
+  padding:26px;
+}
+
+.profile-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.avatar{
+  width:62px;
+  height:62px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fef3c7,#f9a8d4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+}
+
+.progress{
+  height:12px;
+  background:var(--border);
+  border-radius:999px;
+  overflow:hidden;
+  margin:16px 0;
+}
+
+.bar{
+  height:100%;
+  width:65%;
+  background:linear-gradient(90deg,var(--primary),var(--green));
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.stat{
+  background:var(--bg);
+  border-radius:16px;
+  padding:14px;
+}
+
+.stat strong{
+  font-size:22px;
+}
+
+.section{
+  margin-top:28px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.section h2{
+  font-size:24px;
+}
+
 .grid{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:18px;
-  margin-bottom:24px;
 }
+
 .card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:22px;
   transition:.2s;
 }
+
 .card:hover{
   transform:translateY(-4px);
-  box-shadow:0 12px 28px rgba(79,103,255,.18);
+  box-shadow:0 16px 35px rgba(79,103,255,.12);
 }
-.card h3{
-  margin-bottom:10px;
+
+.icon{
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:14px;
+  font-size:24px;
+  background:#eef2ff;
 }
-.card p,.list p{
+
+.card h3{margin-bottom:8px}
+
+.card p{
   color:var(--muted);
+  line-height:1.65;
   font-size:14px;
-  line-height:1.7;
 }
-.section-title{
-  font-size:22px;
-  font-weight:800;
-  margin:30px 0 16px;
-}
-.content{
+
+.path{
   display:grid;
-  grid-template-columns:2fr 1fr;
-  gap:24px;
+  grid-template-columns:repeat(7,1fr);
+  gap:12px;
 }
-.list-item{
-  padding:16px 0;
+
+.level{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  position:relative;
+}
+
+.level.active{
+  border-color:var(--primary);
+  box-shadow:0 12px 28px rgba(79,103,255,.15);
+}
+
+.level-num{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+
+    margin:0 auto 10px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+
+.content-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:22px;
+}
+
+.lesson{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:24px;
+}
+
+.lesson-item{
+  padding:18px 0;
   border-bottom:1px solid var(--border);
 }
-.list-item:last-child{
-  border-bottom:none;
+
+.lesson-item:last-child{border-bottom:none}
+
+.korean{
+  font-size:22px;
+  font-weight:900;
+  margin-bottom:6px;
 }
+
+.tags{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
 .tag{
-  display:inline-block;
   background:#eef2ff;
-  color:#4f46e5;
+
+    color:#4f46e5;
   padding:5px 10px;
   border-radius:999px;
   font-size:12px;
-  margin-top:8px;
-  margin-right:6px;
 }
+
+.ai-box{
+  background:linear-gradient(135deg,#101827,#1e1b4b);
+  color:white;
+  border-radius:24px;
+  padding:26px;
+}
+
+.ai-box p{
+  color:#cbd5e1;
+  line-height:1.7;
+  margin:12px 0 20px;
+}
+
+.chat{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  padding:16px;
+}
+
+.chat input{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:none;
+  margin-top:12px;
+}
+
+.price-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.price{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+
+    padding:26px;
+}
+
+.price.recommend{
+  border:2px solid var(--primary);
+  transform:scale(1.02);
+}
+
+.price h3{font-size:22px}
+
+.price-num{
+  font-size:36px;
+  font-weight:900;
+  margin:14px 0;
+}
+
+.price ul{
+  margin:18px 0;
+  padding-left:20px;
+  color:var(--muted);
+  line-height:2;
+}
+
 .footer{
+  margin-top:36px;
+  padding:26px;
   text-align:center;
   color:var(--muted);
-  padding:28px 0 8px;
-  font-size:13px;
 }
-@media(max-width:1000px){
-  .app{flex-direction:column}
-  .sidebar{width:100%}
-  .topbar{flex-direction:column;align-items:flex-start}
-  .hero,.content{grid-template-columns:1fr}
+
+.mobile-menu{display:none}
+
+@media(max-width:1100px){
   .grid{grid-template-columns:repeat(2,1fr)}
+  .path{grid-template-columns:repeat(3,1fr)}
+  .hero,.content-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
 }
-@media(max-width:560px){
-  .main{padding:14px}
-  .banner{padding:28px}
-  .banner h1{font-size:28px}
-  .grid{grid-template-columns:1fr}
-  .nav a{display:inline-block;margin:6px 10px 6px 0}
+
+@media(max-width:760px){
+  .sidebar{
+    position:fixed;
+    transform:translateX(-100%);
+    z-index:30;
+
+        transition:.25s;
+  }
+  .sidebar.show{transform:translateX(0)}
+  .main{margin-left:0;padding:14px}
+  .mobile-menu{display:inline-block}
+  .topbar{flex-wrap:wrap}
+  .nav{display:none}
+  .hero h2{font-size:30px}
+  .hero-card{padding:28px}
+  .grid,.path{grid-template-columns:1fr}
 }
+
+#contentPage{
+  display:none;
+}
+
+.content-title{
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:16px;
+}
+
+.content-block{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:16px;
+}
+
+.content-block h3{
+  margin-bottom:10px;
+}
+
+.content-block p{
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.word-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+
+.word-table th,
+.word-table td{
+  border-bottom:1px solid var(--border);
+  padding:12px;
+  text-align:left;
+}
+
 </style>
 </head>
+
 <body>
 <div class="app">
-  <aside class="sidebar">
-    <div class="logo">韩语学习网 <span>Korean Master</span></div>
-    <div class="menu-title">学习模块</div>
-    <div class="menu-item active">首页</div>
-    <div class="menu-item">发音入门</div>
-    <div class="menu-item">初级 TOPIK 1</div>
-    <div class="menu-item">中级 TOPIK 2</div>
-    <div class="menu-item">高级 TOPIK 3-6</div>
-    <div class="menu-item">日常会话</div>
-    <div class="menu-item">TOPIK 考试</div>
-    <div class="menu-title">拓展学习</div>
-    <div class="menu-item">冷门词汇</div>
-    <div class="menu-item">韩语谚语</div>
-    <div class="menu-item">词性学习</div>
-    <div class="menu-item">语法搭配</div>
-    <div class="menu-item">听力训练</div>
-    <div class="menu-item">写作练习</div>
-  </aside>
-  <main class="main">
-    <div class="topbar">
-      <div class="nav">
-        <a href=" ">首页</a >
-        <a href="#">学习路线</a >
-        <a href="#">课程中心</a >
-        <a href="#">单词</a >
-        <a href="#">语法</a >
-        <a href="#">TOPIK</a >
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">H</div>
+    <div>
+      <h1>HanBridge</h1>
+      <p>韩语之桥</p>
+    </div>
+  </div>
+
+  <div class="menu-title">学习模块</div>
+  <div class="menu-item active">首页</div>
+  <div class="menu-item"onclick="openCourse('pronunciation')">发音入门</div>
+  <div class="menu-item"onclick="openCourse('topik1')">TOPIK 1</div>
+  <div class="menu-item"onclick="openCourse('topik2')">TOPIK 2</div>
+  <div class="menu-item">TOPIK 3-6</div>
+  <div class="menu-item">日常会话</div>
+  <div class="menu-item">AI口语</div>
+
+  <div class="menu-title">知识库</div>
+  <div class="menu-item">单词库</div>
+  <div class="menu-item"onclick="openCourse('grammar')">语法库</div>
+  <div class="menu-item"onclick="openCourse('honorific')">敬语系统</div>
+  <div class="menu-item"onclick="openCourse('particle')">助词学习</div>
+  <div class="menu-item"onclick="openCourse('irregular')">特殊音变</div>
+  <div class="menu-item">冷门词汇</div>
+  <div class="menu-item">韩语谚语</div>
+
+    <div class="menu-title">我的学习</div>
+  <div class="menu-item">学习记录</div>
+  <div class="menu-item">错题本</div>
+  <div class="menu-item">收藏夹</div>
+  <div class="menu-item">会员中心</div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+
+    <div class="nav">
+      <a href="#">首页</a>
+      <a href="#courses">课程中心</a>
+      <a href="#grammar">语法库</a>
+      <a href="#topik">TOPIK</a>
+      <a href="#ai">AI老师</a>
+      <a href="#pricing">会员</a>
+    </div>
+
+    <div class="actions">
+      <select id="langSelect" onchange="changeLang()">
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+      </select>
+      <button onclick="speak()">🔊 朗读</button>
+      <button onclick="toggleDark()">深色模式</button>
+      <button>登录</button>
+      <button class="btn-primary">免费注册</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="badge">🚀 HanBridge V2 · AI Korean Learning</div>
+      <h2 id="heroTitle">AI驱动的韩语学习平台</h2>
+      <p id="heroText">
+        从零基础发音到 TOPIK 6 级，从单词语法到真实韩语交流。
+        用系统课程、知识库和AI老师，搭建你的韩语学习桥梁。
+      </p>
+      <div class="hero-buttons">
+        <button class="white-btn">立即开始学习</button>
+        <button class="ghost-btn">免费体验AI老师</button>
+
+              </div>
+    </div>
+
+    <div class="profile">
+      <div class="profile-head">
+        <div>
+          <h2>안녕하세요!</h2>
+          <p style="color:var(--muted)">今日继续学习吧</p>
+        </div>
+        <div class="avatar">🇰🇷</div>
       </div>
-      <div class="actions">
-        <select id="language">
-          <option value="zh">简体中文</option>
-          <option value="en">English</option>
-          <option value="ko">한국어</option>
-        </select>
-        <select id="voice">
-          <option value="zh-CN">中文语音</option>
-          <option value="en-US">English Voice</option>
-          <option value="ko-KR">한국어 음성</option>
-        </select>
-        <button onclick="speakKorean()">朗读韩语</button>
-        <button onclick="toggleDark()">深色模式</button>
-        <button>登录</button>
-        <button class="primary-btn">注册</button>
+
+      <p>学习进度：65%</p>
+      <div class="progress"><div class="bar"></div></div>
+
+      <div class="stats">
+        <div class="stat"><strong>7</strong><p>连续天数</p></div>
+        <div class="stat"><strong>86</strong><p>已学语法</p></div>
+        <div class="stat"><strong>1258</strong><p>已学单词</p></div>
+        <div class="stat"><strong>TOPIK 3</strong><p>当前目标</p></div>
       </div>
     </div>
-    <section class="hero">
-      <div class="banner">
-        <h1 id="heroTitle">从发音到精通，开启你的韩语之旅！</h1>
-        <p id="heroText">系统学习韩语发音、单词、语法、日常会话与 TOPIK 考试。</p >
-        <button>开始学习 →</button>
-      </div>
-      <div class="profile">
-        <h2>안녕하세요!</h2>
-        <p>当前等级：Lv.12</p >
-        <div class="progress"><div class="bar"></div></div>
-        <p>学习进度：65%</p >
-        <p>连续学习：7 天 🔥</p >
-        <p style="margin-top:14px;color:var(--muted)">WY Edition</p >
-      </div>
-    </section>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="section-head">
+      <h2>核心课程</h2>
+      <button>查看全部 →</button>
+    </div>
+
     <div class="grid">
-      <div class="card"><h3>发音入门</h3><p>元音、辅音、收音、连音、紧音系统学习。</p ></div>
-      <div class="card"><h3>初级课程</h3><p>TOPIK 1 词汇、基础语法、简单句型。</p ></div>
-      <div class="card"><h3>中级课程</h3><p>TOPIK 2 阅读、听力、常用表达提升。</p ></div>
-      <div class="card"><h3>高级课程</h3><p>高级语法、长句分析、写作表达。</p ></div>
-      <div class="card"><h3>TOPIK考试</h3><p>真题练习、模拟考试、错题本。</p ></div>
+      <div class="card">
+        <div class="icon">🎧</div>
+        <h3>发音入门</h3>
+        <p>韩文字母、元音、辅音、收音、连音、紧音、音变系统学习。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📘</div>
+        <h3>TOPIK 1</h3>
+        <p>基础单词、基础语法、日常句型，适合零基础到初级学习者。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📗</div>
+        <h3>TOPIK 2</h3>
+
+                <p>中级阅读、听力、助词、敬语、连接词尾和实用表达。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏆</div>
+        <h3>TOPIK 3-6</h3>
+        <p>高级语法、长句分析、写作训练、阅读理解和真题解析。</p>
+      </div>
     </div>
-    <div class="section-title">拓展学习</div>
+  </section>
+
+  <section class="section" id="topik">
+    <div class="section-head">
+      <h2>学习路线图</h2>
+      <button>生成我的路线</button>
+    </div>
+
+    <div class="path">
+      <div class="level active"><div class="level-num">0</div><h3>韩文字母</h3><p>发音基础</p></div>
+      <div class="level active"><div class="level-num">1</div><h3>TOPIK 1</h3><p>入门表达</p></div>
+      <div class="level active"><div class="level-num">2</div><h3>TOPIK 2</h3><p>基础交流</p></div>
+      <div class="level"><div class="level-num">3</div><h3>TOPIK 3</h3><p>中级语法</p></div>
+      <div class="level"><div class="level-num">4</div><h3>TOPIK 4</h3><p>阅读写作</p></div>
+      <div class="level"><div class="level-num">5</div><h3>TOPIK 5</h3><p>高级表达</p></div>
+      <div class="level"><div class="level-num">6</div><h3>TOPIK 6</h3><p>精通应用</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="grammar">
+    <div class="content-grid">
+      <div class="lesson">
+        <div class="section-head">
+          <h2>今日语法知识库</h2>
+          <button>进入语法库</button>
+        </div>
+
+        <div class="lesson-item">
+          <div class="korean">있다 / 없다 敬语</div>
+          <p><b>있다</b> 表示“有/在”。尊敬形式为 <b>계시다</b>。</p>
+          <p><b>없다</b> 表示“没有/不在”。尊敬表达常用 <b>안 계시다</b>。</p>
+          <div class="tags">
+            <span class="tag">敬语</span>
+            <span class="tag">TOPIK 2</span>
+            <span class="tag">初中级</span>
+          </div>
+
+                  </div>
+
+        <div class="lesson-item">
+          <div class="korean">-(으)세요</div>
+          <p>用于尊敬对方或礼貌命令。动词、形容词、名词이다 后均可根据情况使用。</p>
+          <p>例：앉으세요. 请坐。 / 기다리세요. 请等一下。</p>
+          <div class="tags">
+            <span class="tag">尊敬语</span>
+            <span class="tag">命令句</span>
+          </div>
+        </div>
+
+        <div class="lesson-item">
+          <div class="korean">에 / 에서</div>
+          <p><b>에</b> 表示地点、时间、方向、对象等。</p>
+          <p><b>에서</b> 表示动作发生地点，或“从某地出发”。</p>
+          <div class="tags">
+            <span class="tag">助词</span>
+            <span class="tag">重点语法</span>
+          </div>
+        </div>
+
+        <div class="lesson-item">
+          <div class="korean">特殊音变：ㄷ / ㅂ / ㅅ / ㅎ</div>
+          <p>整理不规则变形，例如 걷다 → 걸어요，춥다 → 추워요，어떻다 → 어때요。</p>
+          <div class="tags">
+            <span class="tag">音变</span>
+            <span class="tag">变则</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-box" id="ai">
+        <h2>AI韩语老师</h2>
+        <p>
+          输入中文、英文或韩文，AI会帮你翻译、解释语法、生成例句，
+          并进行口语练习。正式版将支持发音评分和作文批改。
+        </p>
+
+        <div class="chat">
+          <p><b>示例：</b></p>
+          <p>你：教授不在怎么说？</p>
+          <p>AI：교수님이 안 계십니다.</p>
+          <input placeholder="试着输入：我想去韩国。" />
+
+                  </div>
+
+        <button class="btn-primary" style="margin-top:16px;width:100%">开始AI练习</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>特色知识库</h2>
+      <button>上传我的笔记</button>
+    </div>
+
     <div class="grid">
-      <div class="card"><h3>冷门词汇</h3><p>教材里少见，但韩国人常用的自然表达。</p ></div>
-      <div class="card"><h3>韩语谚语</h3><p>韩国文化中的常用俗语、成语和谚语。</p ></div>
-      <div class="card"><h3>词性学习</h3><p>名词、动词、形容词、副词、助词分类学习。</p ></div>
-      <div class="card"><h3>语法搭配</h3><p>连接词尾、句型组合、表达搭配系统学习。</p ></div>
-      <div class="card"><h3>AI口语</h3><p>模拟日常、面试、TOPIK口语练习。</p ></div>
-    </div>
-    <div class="content">
-      <div class="list">
-        <h2>今日学习</h2>
-        <div class="list-item">
-          <h3>가다</h3>
-          <p>意思：去 / go</p >
-          <span class="tag">动词</span>
-          <span class="tag">初级</span>
-        </div>
-        <div class="list-item">
-          <h3>-고 싶다</h3>
-          <p>意思：想要做某事，例如 한국에 가고 싶어요.</p >
-          <span class="tag">语法</span>
-          <span class="tag">TOPIK 1</span>
-        </div>
-        <div class="list-item">
-          <h3>가는 말이 고와야 오는 말이 곱다</h3>
-          <p>意思：你说话好听，别人回话也好听。</p >
-          <span class="tag">谚语</span>
-        </div>
+      <div class="card">
+        <div class="icon">💎</div>
+        <h3>冷门词汇</h3>
+        <p>눈치、현타、멘붕、답정너 等真实韩国人常用表达。</p>
       </div>
-      <div class="list">
-        <h2>学习统计</h2>
-        <div class="list-item"><p>总学习时间：128 小时</p ></div>
-        <div class="list-item"><p>已学单词：1258 个</p ></div>
-        <div class="list-item"><p>已学语法：86 条</p ></div>
-        <div class="list-item"><p>TOPIK目标：3级</p ></div>
+      <div class="card">
+        <div class="icon">🌿</div>
+        <h3>韩语谚语</h3>
+        <p>가는 말이 고와야 오는 말이 곱다 等文化表达。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧩</div>
+        <h3>语法搭配</h3>
+        <p>连接词尾、句型组合、语法搭配和长句拆解。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎤</div>
+        <h3>面试韩语</h3>
+        <p>韩国大学研究生面试、教授问答、专业介绍模板。</p>
       </div>
     </div>
-    <footer class="footer">
-      © 2026 Korean Master | Designed & Developed by WY Studio
-    </footer>
-  </main>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <h2>会员计划</h2>
+      <button>暂未开放</button>
+    </div>
+
+    <div class="price-grid">
+
+              <div class="price">
+        <h3>Free</h3>
+        <div class="price-num">$0</div>
+        <p>适合刚开始学习韩语的用户。</p>
+        <ul>
+          <li>基础课程</li>
+          <li>每日学习卡片</li>
+          <li>部分语法库</li>
+        </ul>
+        <button>开始免费学习</button>
+      </div>
+
+      <div class="price recommend">
+        <h3>Pro</h3>
+        <div class="price-num">$9.9/月</div>
+        <p>适合准备 TOPIK 和系统学习者。</p>
+        <ul>
+          <li>完整语法库</li>
+          <li>TOPIK练习</li>
+          <li>AI韩语老师</li>
+          <li>错题本和学习报告</li>
+        </ul>
+        <button class="btn-primary">即将上线</button>
+      </div>
+
+      <div class="price">
+        <h3>Premium</h3>
+        <div class="price-num">$59/年</div>
+        <p>适合长期学习、留学、面试准备。</p>
+        <ul>
+          <li>AI作文批改</li>
+          <li>AI口语评分</li>
+          <li>韩国留学面试训练</li>
+          <li>专项学习计划</li>
+        </ul>
+        <button>了解更多</button>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="contentPage">
+  <div class="section-head">
+    <h2 id="pageTitle">课程内容</h2>
+    <button onclick="showHome()">返回首页</button>
+  </div>
+  <div id="pageContent" class="lesson"></div>
+</section>
+
+  <footer class="footer">
+    © 2026 HanBridge · 韩语之桥 · Your Bridge to Korean Mastery
+  </footer>
+</main>
+
 </div>
+
 <script>
-/*
-Korean Master Learning Platform
-Created by WY
-*/
 const translations = {
-  zh: {
-    title: "从发音到精通，开启你的韩语之旅！",
-    text: "系统学习韩语发音、单词、语法、日常会话与 TOPIK 考试。"
+  zh:{
+    title:"AI驱动的韩语学习平台",
+    text:"从零基础发音到 TOPIK 6 级，从单词语法到真实韩语交流。用系统课程、知识库和AI老师，搭建你的韩语学习桥梁。"
   },
-  en: {
-    title: "From pronunciation to mastery, start your Korean journey!",
-    text: "Learn Korean pronunciation, vocabulary, grammar, daily conversation and TOPIK."
+  en:{
+    title:"AI-powered Korean Learning Platform",
+    text:"From beginner pronunciation to TOPIK Level 6, from vocabulary and grammar to real Korean communication."
   },
-  ko: {
-    title: "발음부터 고급까지, 한국어 학습을 시작하세요!",
-    text: "한국어 발음, 단어, 문법, 일상회화와 TOPIK 시험을 체계적으로 공부하세요."
+  ko:{
+    title:"AI 기반 한국어 학습 플랫폼",
+    text:"기초 발음부터 TOPIK 6급까지, 단어와 문법부터 실제 한국어 회화까지 체계적으로 학습하세요."
   }
 };
-document.getElementById("language").addEventListener("change", function(){
-  const lang = this.value;
+
+function changeLang(){
+  const lang = document.getElementById("langSelect").value;
   document.getElementById("heroTitle").innerText = translations[lang].title;
   document.getElementById("heroText").innerText = translations[lang].text;
-});
+}
+
 function toggleDark(){
   document.body.classList.toggle("dark");
 }
-function speakKorean(){
-  const voiceLang = document.getElementById("voice").value;
-  const text = voiceLang === "ko-KR"
-    ? "안녕하세요. 오늘도 한국어 공부를 시작해 봅시다."
-    : voiceLang === "en-US"
-    ? "Hello. Let's start learning Korean today."
-    : "你好，今天也开始学习韩语吧。";
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = voiceLang;
-  speechSynthesis.speak(utterance);
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("show");
 }
-console.log(`
-██╗    ██╗██╗   ██╗
-██║    ██║╚██╗ ██╔╝
-██║ █╗ ██║ ╚████╔╝
-██║███╗██║  ╚██╔╝
-╚███╔███╔╝   ██║
- ╚══╝╚══╝    ╚═╝
-Korean Master
-Created by WY Studio
-© 2026 WY
-`);
+
+function speak(){
+  const lang = document.getElementById("langSelect").value;
+  const text = lang === "ko"
+    ? "안녕하세요. 한브릿지에서 한국어 공부를 시작해 봅시다."
+    : lang === "en"
+    ? "Welcome to HanBridge. Let's start learning Korean."
+    : "欢迎来到韩语之桥，让我们开始学习韩语吧。";
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang === "ko" ? "ko-KR" : lang === "en" ? "en-US" : "zh-CN";
+  speechSynthesis.speak(utter);
+}
+
+console.log("HanBridge V2 - Korean Learning Platform");
+
+const courses = {
+  pronunciation: {
+    title: "发音入门",
+    html: `
+      <div class="content-block">
+        <h3>韩语元音</h3>
+        <p>ㅏ = a，ㅓ = eo，ㅗ = o，ㅜ = u，ㅡ = eu，ㅣ = i</p >
+      </div>
+      <div class="content-block">
+        <h3>韩语辅音</h3>
+        <p>ㄱ = g/k，ㄴ = n，ㄷ = d/t，ㄹ = r/l，ㅁ = m，ㅂ = b/p，ㅅ = s，ㅇ = ng</p >
+      </div>
+    `
+  },
+
+  topik1: {
+    title: "TOPIK 1 高频词汇",
+    html: `
+      <table class="word-table">
+        <tr><th>韩语</th><th>中文</th><th>词性</th><th>例句</th></tr>
+        <tr><td>가다</td><td>去</td><td>动词</td><td>학교에 가요.</td></tr>
+        <tr><td>오다</td><td>来</td><td>动词</td><td>친구가 와요.</td></tr>
+        <tr><td>먹다</td><td>吃</td><td>动词</td><td>밥을 먹어요.</td></tr>
+        <tr><td>마시다</td><td>喝</td><td>动词</td><td>물을 마셔요.</td></tr>
+        <tr><td>보다</td><td>看</td><td>动词</td><td>영화를 봐요.</td></tr>
+      </table>
+    `
+  },
+
+  topik2: {
+    title: "TOPIK 2 核心语法",
+    html: `
+      <div class="content-block">
+        <h3>-고 있다</h3>
+        <p>表示动作正在进行，相当于“正在……”。</p >
+        <p>例：저는 한국어를 공부하고 있어요. 我正在学习韩语。</p >
+      </div>
+      <div class="content-block">
+        <h3>-아/어 보다</h3>
+        <p>表示尝试做某事。</p >
+        <p>例：한국 음식을 먹어 봤어요. 我尝试吃过韩国食物。</p >
+      </div>
+    `
+  },
+
+  grammar: {
+    title: "语法库",
+    html: `
+      <div class="content-block">
+        <h3>-고 싶다</h3>
+        <p>表示“想做某事”。</p >
+        <p>한국에 가고 싶어요. 我想去韩国。</p >
+      </div>
+      <div class="content-block">
+        <h3>-(으)ㄹ 수 있다</h3>
+        <p>表示“能够，可以”。</p >
+        <p>한국어를 할 수 있어요. 我会说韩语。</p >
+      </div>
+    `
+  },
+
+  honorific: {
+    title: "敬语系统",
+    html: `
+      <div class="content-block">
+        <h3>있다 / 없다 敬语</h3>
+        <p>있다：有 / 在 → 계시다</p >
+        <p>없다：没有 / 不在 → 안 계시다</p >
+        <p>例：교수님이 연구실에 계십니다. 教授在研究室。</p >
+      </div>
+      <div class="content-block">
+        <h3>주다 敬语</h3>
+        <p>주다 → 주시다：尊敬主语</p >
+        <p>드리다：尊敬接受动作的人</p >
+      </div>
+    `
+  },
+
+  particle: {
+    title: "助词学习",
+    html: `
+      <div class="content-block">
+        <h3>에</h3>
+        <p>表示地点、时间、方向、对象。</p >
+        <p>학교에 가요. 去学校。</p >
+        <p>월요일에 만나요. 星期一见。</p >
+      </div>
+      <div class="content-block">
+        <h3>에서</h3>
+        <p>表示动作发生的地点，或者“从某地出发”。</p >
+        <p>도서관에서 공부해요. 在图书馆学习。</p >
+      </div>
+    `
+  },
+
+  irregular: {
+    title: "特殊音变",
+    html: `
+      <div class="content-block">
+        <h3>ㄷ 不规则</h3>
+        <p>걷다 → 걸어요</p >
+        <p>묻다 → 물어요</p >
+      </div>
+      <div class="content-block">
+        <h3>ㅂ 不规则</h3>
+        <p>춥다 → 추워요</p >
+        <p>돕다 → 도와요</p >
+        <p>곱다 → 고와요</p >
+      </div>
+      <div class="content-block">
+        <h3>ㅎ 不规则</h3>
+        <p>어떻다 → 어때요</p >
+        <p>그렇다 → 그래요</p >
+      </div>
+    `
+  }
+};
+
+function openCourse(type){
+  document.getElementById("contentPage").style.display = "block";
+  document.getElementById("pageTitle").innerText = courses[type].title;
+  document.getElementById("pageContent").innerHTML = courses[type].html;
+  document.getElementById("contentPage").scrollIntoView({behavior:"smooth"});
+}
+
+function showHome(){
+  document.getElementById("contentPage").style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
 </script>
 </body>
 </html>
-<!-- HanBridge Launch V1 -->
+<!-- HanBridge Launch V2.1 -->
