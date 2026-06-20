@@ -540,13 +540,229 @@ button,select{
   text-align:left;
 }
 
+.pronunciation-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:16px;
+}
+
+.pronunciation-card{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+}
+
+.pronunciation-card h3{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.pronunciation-card p{
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.lesson-title{
+  font-size:22px;
+  margin:24px 0 12px;
+}
+
+@media(max-width:760px){
+  .pronunciation-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+.intro-card{
+  background:linear-gradient(135deg,rgba(79,103,255,.08),rgba(139,92,246,.08));
+  border:1px solid rgba(79,103,255,.25);
+}
+
+
+.sound-section-desc{
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:14px;
+}
+.sound-card{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.sound-letter{
+  font-size:42px;
+  font-weight:900;
+  color:var(--primary);
+  line-height:1;
+}
+.sound-meta{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+.example-list{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.example-chip{
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:999px;
+  padding:8px 10px;
+  font-size:13px;
+}
+.sound-card button{
+  align-self:flex-start;
+}
+
+
+.position-compare{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:12px;
+}
+.position-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+}
+.position-label{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.position-sound{
+  font-weight:900;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.word-btn{
+  width:100%;
+  text-align:left;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px;
+  margin:6px 0;
+}
+.word-btn strong{
+  font-size:18px;
+}
+.word-btn small{
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.5;
+}
+@media(max-width:760px){
+  .position-compare{grid-template-columns:1fr;}
+}
+
+.warn-box{
+  margin-top:14px;
+  padding:14px;
+  border-radius:14px;
+  background:rgba(245,158,11,.12);
+  border:1px solid rgba(245,158,11,.35);
+  color:var(--text);
+}
+.warn-box p{
+  margin-top:6px;
+  line-height:1.75;
+}
+.step-box{
+  margin-top:12px;
+  padding:14px;
+  border-radius:14px;
+  background:var(--card);
+  border:1px dashed var(--border);
+}
+.step-box p{
+  margin:6px 0;
+}
+.irregular-buttons{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.irregular-buttons button{
+  margin:0;
+}
+
+
+/* HanBridge V2.2: mobile collapsible sidebar */
+.sidebar-close{
+  display:none;
+  margin-bottom:18px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:rgba(255,255,255,.10);
+  color:white;
+  cursor:pointer;
+  font-weight:800;
+  user-select:none;
+}
+
+@media(max-width:900px){
+  .sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    height:100vh;
+    z-index:999;
+    transform:translateX(-105%);
+    transition:transform .28s ease;
+    box-shadow:18px 0 40px rgba(0,0,0,.25);
+  }
+
+  .sidebar.show{
+    transform:translateX(0);
+  }
+
+  .main{
+    margin-left:0;
+    padding:14px;
+  }
+
+  .mobile-menu{
+    display:inline-block;
+    background:#4f67ff;
+    color:white;
+    border:none;
+    font-weight:900;
+    font-size:18px;
+  }
+
+  .sidebar-close{
+    display:block;
+  }
+
+  .topbar{
+    top:8px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 <div class="app">
 
-<aside class="sidebar" id="sidebar">
+<aside class="sidebar" id="sidebar" onclick="event.stopPropagation()">
+  <div class="sidebar-close" onclick="closeSidebar()">
+    ‹ 收起
+  </div>
+
   <div class="logo">
     <div class="logo-mark">H</div>
     <div>
@@ -580,9 +796,9 @@ button,select{
   <div class="menu-item">会员中心</div>
 </aside>
 
-<main class="main">
+<main class="main" onclick="closeSidebar()">
   <div class="topbar">
-    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <button class="mobile-menu" onclick="toggleMenu(event)">☰</button>
 
     <div class="nav">
       <a href="#">首页</a>
@@ -649,11 +865,11 @@ button,select{
     </div>
 
     <div class="grid">
-      <div class="card">
+      <div class="card" onclick="openCourse('pronunciation')" style="cursor:pointer;">
         <div class="icon">🎧</div>
         <h3>发音入门</h3>
         <p>韩文字母、元音、辅音、收音、连音、紧音、音变系统学习。</p>
-      </div>
+    </div>
       <div class="card">
         <div class="icon">📘</div>
         <h3>TOPIK 1</h3>
@@ -846,7 +1062,16 @@ button,select{
   <div id="pageContent" class="lesson"></div>
 </section>
 
-  <footer class="footer">
+<section class="section" id="coursePage" style="display:none;">
+  <div class="section-head">
+    <h2 id="courseTitle">课程内容</h2>
+    <button onclick="backHome()">返回首页</button>
+  </div>
+
+  <div id="courseContent" class="lesson"></div>
+</section>
+  
+<footer class="footer">
     © 2026 HanBridge · 韩语之桥 · Your Bridge to Korean Mastery
   </footer>
 </main>
@@ -879,8 +1104,18 @@ function toggleDark(){
   document.body.classList.toggle("dark");
 }
 
-function toggleMenu(){
+function toggleMenu(event){
+  if(event){
+    event.stopPropagation();
+  }
   document.getElementById("sidebar").classList.toggle("show");
+}
+
+function closeSidebar(){
+  const sidebar = document.getElementById("sidebar");
+  if(sidebar){
+    sidebar.classList.remove("show");
+  }
 }
 
 function speak(){
@@ -898,137 +1133,477 @@ function speak(){
 
 console.log("HanBridge V2 - Korean Learning Platform");
 
-const courses = {
+const consonantGroups = [
+  {
+    title: "第二章：辅音 19个 · 松音 5个",
+    desc: "松音发音时口腔肌肉相对放松。其中 ㄱ、ㄷ、ㅂ、ㅈ 在词首和词中会有明显听感差异，所以每个音用两个位置对比学习。",
+    items: [
+      {letter:"ㄱ", type:"松音", note:"词首更接近 K，词中更接近 G。", positions:[
+        {label:"词首 / First sound", sound:"K", word:"가다", roman:"kada", meaning:"去"},
+        {label:"词中 / Second or later", sound:"G", word:"아기", roman:"agi", meaning:"宝宝"}
+      ]},
+      {letter:"ㄷ", type:"松音", note:"词首更接近 T，词中更接近 D。", positions:[
+        {label:"词首 / First sound", sound:"T", word:"다리", roman:"tari", meaning:"腿 / 桥"},
+        {label:"词中 / Second or later", sound:"D", word:"바다", roman:"bada", meaning:"大海"}
+      ]},
+      {letter:"ㅂ", type:"松音", note:"词首更接近 P，词中更接近 B。", positions:[
+        {label:"词首 / First sound", sound:"P", word:"바보", roman:"pabo", meaning:"傻瓜"},
+        {label:"词中 / Second or later", sound:"B", word:"아버지", roman:"abeoji", meaning:"爸爸"}
+      ]},
+      {letter:"ㅅ", type:"松音", note:"基本发 S；在 ㅣ、ㅑ、ㅕ、ㅛ、ㅠ 前会更接近柔和的 sh。", positions:[
+        {label:"普通位置", sound:"S", word:"사과", roman:"sagwa", meaning:"苹果"},
+        {label:"ㅣ 前", sound:"soft S", word:"시계", roman:"sigye", meaning:"钟表"}
+      ]},
+      {letter:"ㅈ", type:"松音", note:"词首可接近 CH / Z，词中更接近 J。", positions:[
+        {label:"词首 / First sound", sound:"CH / Z", word:"자다", roman:"chada", meaning:"睡觉"},
+        {label:"词中 / Second or later", sound:"J", word:"여자", roman:"yeoja", meaning:"女人"}
+      ]}
+    ]
+  },
+  {
+    title: "第三章：辅音 19个 · 紧音 5个",
+    desc: "紧音发音时喉咙和口腔肌肉会绷紧，声音更短促有力。它们不重点区分词首/词中，这里每个音给两个例词。",
+    items: [
+      {letter:"ㄲ", type:"紧音", note:"Tense version of ㄱ", examples:[
+        {label:"例词1", word:"까치", roman:"kkachi", meaning:"喜鹊"},
+        {label:"例词2", word:"깎다", roman:"kkakda", meaning:"削 / 剪"}
+      ]},
+      {letter:"ㄸ", type:"紧音", note:"Tense version of ㄷ", examples:[
+        {label:"例词1", word:"딸", roman:"ttal", meaning:"女儿"},
+        {label:"例词2", word:"따뜻하다", roman:"ttatteuthada", meaning:"温暖"}
+      ]},
+      {letter:"ㅃ", type:"紧音", note:"Tense version of ㅂ", examples:[
+        {label:"例词1", word:"빵", roman:"ppang", meaning:"面包"},
+        {label:"例词2", word:"빠르다", roman:"ppareuda", meaning:"快"}
+      ]},
+      {letter:"ㅆ", type:"紧音", note:"Tense version of ㅅ", examples:[
+        {label:"例词1", word:"싸다", roman:"ssada", meaning:"便宜 / 包"},
+        {label:"例词2", word:"쓰다", roman:"sseuda", meaning:"写 / 用"}
+      ]},
+      {letter:"ㅉ", type:"紧音", note:"Tense version of ㅈ", examples:[
+        {label:"例词1", word:"짜다", roman:"jjada", meaning:"咸 / 编织"},
+        {label:"例词2", word:"찌개", roman:"jjigae", meaning:"汤 / 炖菜"}
+      ]}
+    ]
+  },
+  {
+    title: "第四章：辅音 19个 · 送气音 5个",
+    desc: "送气音发音时有明显气流，可以把纸巾放在嘴前感受气流。",
+    items: [
+      {letter:"ㅋ", type:"送气音", note:"Aspirated K", examples:[
+        {label:"例词1", word:"카메라", roman:"kamera", meaning:"相机"},
+        {label:"例词2", word:"커피", roman:"keopi", meaning:"咖啡"}
+      ]},
+      {letter:"ㅌ", type:"送气音", note:"Aspirated T", examples:[
+        {label:"例词1", word:"토마토", roman:"tomato", meaning:"番茄"},
+        {label:"例词2", word:"타다", roman:"tada", meaning:"乘坐 / 燃烧"}
+      ]},
+      {letter:"ㅍ", type:"送气音", note:"Aspirated P", examples:[
+        {label:"例词1", word:"피자", roman:"pija", meaning:"披萨"},
+        {label:"例词2", word:"편지", roman:"pyeonji", meaning:"信"}
+      ]},
+      {letter:"ㅊ", type:"送气音", note:"Aspirated CH", examples:[
+        {label:"例词1", word:"차", roman:"cha", meaning:"车 / 茶"},
+        {label:"例词2", word:"친구", roman:"chingu", meaning:"朋友"}
+      ]},
+      {letter:"ㅎ", type:"送气音", note:"H sound; also involved in aspiration changes", examples:[
+        {label:"例词1", word:"학교", roman:"hakgyo", meaning:"学校"},
+        {label:"例词2", word:"하늘", roman:"haneul", meaning:"天空"}
+      ]}
+    ]
+  },
+  {
+    title: "第五章：辅音 19个 · 鼻音 / 边音 / 零声母 4个",
+    desc: "ㄴ、ㅁ 是鼻音；ㄹ 在不同位置可近似 r/l；ㅇ 在音节开头不发音，作收音时读 ng。",
+    items: [
+      {letter:"ㄴ", type:"鼻音", note:"Similar to English N", examples:[
+        {label:"例词1", word:"나", roman:"na", meaning:"我"},
+        {label:"例词2", word:"누나", roman:"nuna", meaning:"姐姐"}
+      ]},
+      {letter:"ㅁ", type:"鼻音", note:"Similar to English M", examples:[
+        {label:"例词1", word:"마음", roman:"maeum", meaning:"心"},
+        {label:"例词2", word:"엄마", roman:"eomma", meaning:"妈妈"}
+      ]},
+      {letter:"ㄹ", type:"边音", note:"词首接近 light R，收音位置接近 L。", positions:[
+        {label:"词首 / First sound", sound:"light R", word:"라면", roman:"ramyeon", meaning:"拉面"},
+        {label:"收音 / Batchim", sound:"L", word:"서울", roman:"seoul", meaning:"首尔"}
+      ]},
+      {letter:"ㅇ", type:"零声母 / 鼻音", note:"音节开头不发音；音节末尾读 NG。", positions:[
+        {label:"音节开头", sound:"silent", word:"아이", roman:"ai", meaning:"孩子"},
+        {label:"收音 / Batchim", sound:"NG", word:"공", roman:"gong", meaning:"球 / 零"}
+      ]}
+    ]
+  }
+];
+
+const vowelGroups = [
+  {
+    title: "第六章：元音 21个 · 基本单元音 10个",
+    desc: "元音发音时气流基本不受阻碍。这里用 English Reference 替代中文发音提示，更适合国际化网站。",
+    items: [
+      {letter:"ㅏ", roman:"a", note:"English reference: father", examples:[{label:"例词1", word:"가다", roman:"kada", meaning:"去"},{label:"例词2", word:"바다", roman:"bada", meaning:"大海"}]},
+      {letter:"ㅓ", roman:"eo", note:"English reference: sun", examples:[{label:"例词1", word:"먹다", roman:"meokda", meaning:"吃"},{label:"例词2", word:"언니", roman:"eonni", meaning:"姐姐"}]},
+      {letter:"ㅗ", roman:"o", note:"English reference: go", examples:[{label:"例词1", word:"오다", roman:"oda", meaning:"来"},{label:"例词2", word:"고기", roman:"gogi", meaning:"肉"}]},
+      {letter:"ㅜ", roman:"u", note:"English reference: food", examples:[{label:"例词1", word:"우유", roman:"uyu", meaning:"牛奶"},{label:"例词2", word:"구두", roman:"gudu", meaning:"皮鞋"}]},
+      {letter:"ㅡ", roman:"eu", note:"Put your lips flat; do not round the lips", examples:[{label:"例词1", word:"그", roman:"geu", meaning:"他"},{label:"例词2", word:"한국", roman:"hanguk", meaning:"韩国"}]},
+      {letter:"ㅣ", roman:"i", note:"English reference: see", examples:[{label:"例词1", word:"이름", roman:"ireum", meaning:"名字"},{label:"例词2", word:"학교", roman:"hakgyo", meaning:"学校"}]},
+      {letter:"ㅐ", roman:"ae", note:"English reference: bed", examples:[{label:"例词1", word:"배", roman:"bae", meaning:"梨 / 船"},{label:"例词2", word:"내", roman:"nae", meaning:"我的"}]},
+      {letter:"ㅔ", roman:"e", note:"Very close to ㅐ in modern Korean", examples:[{label:"例词1", word:"네", roman:"ne", meaning:"是"},{label:"例词2", word:"세", roman:"se", meaning:"三"}]},
+      {letter:"ㅚ", roman:"oe", note:"Close to we, but keep the lips rounded", examples:[{label:"例词1", word:"외국", roman:"oeguk", meaning:"外国"},{label:"例词2", word:"회사", roman:"hoesa", meaning:"公司"}]},
+      {letter:"ㅟ", roman:"wi", note:"Close to wi; not i. Browser TTS may be unstable, real audio will be better later.", examples:[{label:"例词1", word:"위", roman:"wi", meaning:"上面"},{label:"例词2", word:"위험", roman:"wiheom", meaning:"危险"}]}
+    ]
+  },
+  {
+    title: "第七章：元音 21个 · 复合元音 11个",
+    desc: "复合元音大多由两个发音平滑连接而成，学习时重点练习嘴型过渡。",
+    items: [
+      {letter:"ㅑ", roman:"ya", note:"ㅏ + y sound", examples:[{label:"例词1", word:"야구", roman:"yagu", meaning:"棒球"},{label:"例词2", word:"약", roman:"yak", meaning:"药"}]},
+      {letter:"ㅕ", roman:"yeo", note:"ㅓ + y sound", examples:[{label:"例词1", word:"여자", roman:"yeoja", meaning:"女人"},{label:"例词2", word:"여행", roman:"yeohaeng", meaning:"旅行"}]},
+      {letter:"ㅛ", roman:"yo", note:"ㅗ + y sound", examples:[{label:"例词1", word:"요리", roman:"yori", meaning:"料理"},{label:"例词2", word:"요일", roman:"yoil", meaning:"星期"}]},
+      {letter:"ㅠ", roman:"yu", note:"ㅜ + y sound", examples:[{label:"例词1", word:"유명하다", roman:"yumyeonghada", meaning:"有名"},{label:"例词2", word:"휴지", roman:"hyuji", meaning:"纸巾"}]},
+      {letter:"ㅒ", roman:"yae", note:"ㅐ + y sound", examples:[{label:"例词1", word:"얘기", roman:"yaegi", meaning:"故事 / 聊天"},{label:"例词2", word:"걔", roman:"gyae", meaning:"那个孩子"}]},
+      {letter:"ㅖ", roman:"ye", note:"ㅔ + y sound", examples:[{label:"例词1", word:"예", roman:"ye", meaning:"是 / 例"},{label:"例词2", word:"계산", roman:"gyesan", meaning:"计算 / 结账"}]},
+      {letter:"ㅘ", roman:"wa", note:"ㅗ + ㅏ", examples:[{label:"例词1", word:"와", roman:"wa", meaning:"来 / 和"},{label:"例词2", word:"사과", roman:"sagwa", meaning:"苹果"}]},
+      {letter:"ㅙ", roman:"wae", note:"ㅗ + ㅐ", examples:[{label:"例词1", word:"왜", roman:"wae", meaning:"为什么"},{label:"例词2", word:"돼요", roman:"dwaeyo", meaning:"可以 / 变成"}]},
+      {letter:"ㅝ", roman:"weo", note:"ㅜ + ㅓ", examples:[{label:"例词1", word:"워", roman:"weo", meaning:"weo 音节"},{label:"例词2", word:"뭐", roman:"mweo", meaning:"什么"}]},
+      {letter:"ㅞ", roman:"we", note:"ㅜ + ㅔ", examples:[{label:"例词1", word:"웨이터", roman:"weiteo", meaning:"服务员"},{label:"例词2", word:"궤도", roman:"gwedo", meaning:"轨道"}]},
+      {letter:"ㅢ", roman:"ui", note:"Depending on position, it can sound like ui / i / e", examples:[{label:"例词1", word:"의사", roman:"uisa", meaning:"医生"},{label:"例词2", word:"회의", roman:"hoeui", meaning:"会议"}]}
+    ]
+  }
+];
+
+function makeWordBox(ex){
+  return `
+    <button class="word-btn" onclick="speakText('${ex.word}')">
+      🔊 <strong>${ex.word}</strong>
+      <small>${ex.label} · ${ex.roman} · ${ex.meaning}</small>
+    </button>
+  `;
+}
+
+function makeSoundCards(items){
+  return `<div class="pronunciation-grid">${items.map(item => {
+    const body = item.positions
+      ? `<div class="position-compare">
+          ${item.positions.map(pos => `
+            <div class="position-box">
+              <div class="position-label">${pos.label}</div>
+              <div class="position-sound">发音：${pos.sound}</div>
+              ${makeWordBox(pos)}
+            </div>
+          `).join("")}
+        </div>`
+      : `<div class="position-compare">
+          ${item.examples.map(ex => `
+            <div class="position-box">
+              <div class="position-label">${ex.label}</div>
+              <div class="position-sound">${item.roman || item.type}</div>
+              ${makeWordBox(ex)}
+            </div>
+          `).join("")}
+        </div>`;
+
+    return `
+      <div class="sound-card">
+        <div class="sound-letter">${item.letter}</div>
+        <h3>${item.type || item.roman}</h3>
+        <p class="sound-meta">${item.note}</p>
+        ${body}
+      </div>
+    `;
+  }).join("")}</div>`;
+}
+
+function buildPronunciationHTML(){
+  return `
+    <h2 class="lesson-title">第一章：韩语发音基础</h2>
+    <div class="pronunciation-card intro-card">
+      <p>韩语常说的“四十音”，其实是由 <b>19个辅音</b> 和 <b>21个元音</b> 组成的基础发音系统。</p>
+      <p>掌握它们以后，你就可以拼读出大部分韩语单词。</p>
+      <p>本版把容易发生位置变化的辅音做成“词首发音 / 词中或收音发音”对比，每个音只放两个例词，学习更清楚。</p>
+    </div>
+
+    ${consonantGroups.map(group => `
+      <h2 class="lesson-title">${group.title}</h2>
+      <p class="sound-section-desc">${group.desc}</p>
+      ${makeSoundCards(group.items)}
+    `).join("")}
+
+    ${vowelGroups.map(group => `
+      <h2 class="lesson-title">${group.title}</h2>
+      <p class="sound-section-desc">${group.desc}</p>
+      ${makeSoundCards(group.items)}
+    `).join("")}
+
+    <h2 class="lesson-title">第八章：拼读规则</h2>
+    <div class="pronunciation-card">
+      <h3>韩语音节结构</h3>
+      <p>韩语不是一个字母一个字母横着写，而是组成音节块。</p>
+      <p><b>한</b> = ㅎ + ㅏ + ㄴ</p>
+      <p><b>국</b> = ㄱ + ㅜ + ㄱ</p>
+      <p><b>한국</b> = 韩国</p>
+      <button onclick="speakText('한국')">🔊 播放 한국</button>
+    </div>
+
+    <h2 class="lesson-title">第九章：常见音变</h2>
+    <div class="pronunciation-grid">
+      <div class="pronunciation-card"><h3>连音</h3><p><b>한국어</b> → <b>한구거</b></p><p>发音参考：han-gu-geo，不是 han-gu-eo。</p><button onclick="speakText('한국어')">🔊 播放 한국어</button></div>
+      <div class="pronunciation-card"><h3>鼻音化</h3><p><b>국물</b> → <b>궁물</b></p><button onclick="speakText('국물')">🔊 播放 국물</button></div>
+      <div class="pronunciation-card"><h3>ㄹ音化</h3><p><b>신라</b> → <b>실라</b></p><button onclick="speakText('신라')">🔊 播放 신라</button></div>
+      <div class="pronunciation-card"><h3>送气化</h3><p><b>좋다</b> → <b>조타</b></p><button onclick="speakText('좋다')">🔊 播放 좋다</button></div>
+      <div class="pronunciation-card"><h3>紧音化</h3><p><b>학교</b> → <b>학꾜</b></p><button onclick="speakText('학교')">🔊 播放 학교</button></div>
+    </div>
+  `;
+}
+
+function buildIrregularHTML(){
+
+return `
+<h2 class="lesson-title">特殊音变：ㄷ、ㅂ、ㅅ、ㅎ、ㄹ、르</h2>
+
+<div class="pronunciation-card intro-card">
+  <p>特殊音变不是单纯的发音问题，它同时涉及动词、形容词、名词以及语法连接时的变化。</p>
+  <p>学习时重点看三个部分：<b>变化条件</b>、<b>变化过程</b>、<b>不变单词 / 特殊提示</b>。</p>
+</div>
+
+<h2 class="lesson-title">1. ㄷ 不规则</h2>
+<div class="pronunciation-card">
+  <h3>规则</h3>
+  <p><b>ㄷ + ㅇ 开头的语法 → ㄷ 变成 ㄹ</b></p>
+
+  <div class="step-box">
+    <p><b>걷다（走路） + 으면</b></p>
+    <p>걷다 + 으면 → 걸 + 으면 → <b>걸으면</b></p>
+  </div>
+
+  <div class="step-box">
+    <p><b>묻다（问） + 어서</b></p>
+    <p>묻다 + 어서 → 물 + 어서 → <b>물어서</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('걸으면')">🔊 걸으면</button>
+    <button onclick="speakText('물어서')">🔊 물어서</button>
+  </div>
+
+  <div class="warn-box">
+    <b>⚠ 不变的单词</b>
+    <p>걷다（收取）、묻다（埋、沾）、받다、믿다、닫다</p>
+  </div>
+</div>
+
+<h2 class="lesson-title">2. ㅂ 不规则</h2>
+<div class="pronunciation-card">
+  <h3>基本规则</h3>
+  <p><b>ㅂ + ㅇ 开头的语法 → ㅂ 变成 우</b></p>
+
+  <div class="step-box">
+    <p><b>춥다 + 으면</b></p>
+    <p>춥다 + 으면 → 추우 + 면 → <b>추우면</b></p>
+  </div>
+
+  <div class="step-box">
+    <p><b>춥다 + 어서</b></p>
+    <p>춥다 + 어서 → 추우 + 어서 → <b>추워서</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('추우면')">🔊 추우면</button>
+    <button onclick="speakText('추워서')">🔊 추워서</button>
+  </div>
+
+  <div class="warn-box">
+    <b>⚠ 特殊：돕다 / 곱다</b>
+    <p>돕다、곱다 + 으면 → 도우면、고우면</p>
+    <p>돕다、곱다 + 아/어/여 → ㅂ 变成 오</p>
+    <p>돕다 + 어서 → <b>도와서</b></p>
+    <p>곱다 + 어서 → <b>고와서</b></p>
+    <div class="irregular-buttons">
+      <button onclick="speakText('도와서')">🔊 도와서</button>
+      <button onclick="speakText('고와서')">🔊 고와서</button>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <b>⚠ 不变的单词</b>
+    <p>잡다、좁다、씹다</p>
+  </div>
+</div>
+
+<h2 class="lesson-title">3. ㅅ 动词不规则</h2>
+<div class="pronunciation-card">
+  <h3>规则</h3>
+  <p><b>ㅅ + ㅇ 开头的语法 → ㅅ 脱落</b></p>
+  <p>然后按照“有收音单词”的规律继续添加语法。</p>
+
+  <div class="step-box">
+    <p><b>짓다 + 으면</b></p>
+    <p>짓다 + 으면 → 지 + 으면 → <b>지으면</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('지으면')">🔊 지으면</button>
+  </div>
+
+  <div class="warn-box">
+    <b>⚠ 不变的单词</b>
+    <p>씻다、벗다、솟다</p>
+  </div>
+</div>
+
+<h2 class="lesson-title">4. ㅎ 形容词不规则</h2>
+<div class="pronunciation-card">
+  <div class="warn-box">
+    <b>⚠ 重要提示</b>
+    <p>ㅎ、ㄹ 的特殊音变中，如果遇到带 <b>으</b> 的语法，不先看 으。</p>
+    <p>要先看 <b>으 后面的辅音或收音</b>，如果后面的辅音属于音变条件，就要变化。</p>
+  </div>
+
+  <h3>规则 1：ㅎ + ㄴ / ㅁ / ㅂ / ㄹ → ㅎ 脱落</h3>
+  <div class="step-box">
+    <p>어떻다 + 은/ㄴ → 어떠 + ㄴ → <b>어떤</b></p>
+    <p>이렇다 + 으면 → 이러 + 면 → <b>이러면</b></p>
+    <p>이렇다 / 그렇다 / 저렇다 + 읍시다 / ㅂ시다 → 이럽시다 / 그럽시다 / 저럽시다</p>
+    <p>이렇다 + 을/ㄹ까요? → 이러 + ㄹ까요? → <b>이럴까요?</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('어떤')">🔊 어떤</button>
+    <button onclick="speakText('이러면')">🔊 이러면</button>
+    <button onclick="speakText('이럴까요')">🔊 이럴까요</button>
+  </div>
+
+  <h3>规则 2：ㅎ + 아/어/여</h3>
+  <div class="step-box">
+    <p>第一步：ㅎ 脱落</p>
+    <p>第二步：ㅓ/ㅏ + 어/아 → ㅐ，ㅑ + 아 → ㅒ</p>
+    <p>어떻다 + 어요 → 어떠 + 어요 → <b>어때요</b></p>
+    <p>하얗다 + 어서 → 하야 + 아서 → <b>하얘서</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('어때요')">🔊 어때요</button>
+    <button onclick="speakText('하얘서')">🔊 하얘서</button>
+  </div>
+</div>
+
+<h2 class="lesson-title">5. ㄹ 不规则</h2>
+<div class="pronunciation-card">
+  <div class="warn-box">
+    <b>⚠ 适用范围</b>
+    <p>所有单词都要注意：动词、形容词、名词，以及语法 <b>-지 말다</b>、<b>-고 말다</b> 都可能发生 ㄹ 音变。</p>
+  </div>
+
+  <h3>规则 1：ㄹ + ㄴ / ㅂ / ㅅ / 오 / ㄹ → 单词中的 ㄹ 脱落</h3>
+  <div class="step-box">
+    <p>만들다 + 는 → 만드 + 는 → <b>만드는</b></p>
+    <p>만들다 + 읍시다/ㅂ시다 → 만드 + ㅂ시다 → <b>만듭시다</b></p>
+    <p>만들다 + 습니다/ㅂ니다 → 만드 + ㅂ니다 → <b>만듭니다</b></p>
+    <p>만들다 + 오 → <b>만드오</b></p>
+    <p>만들다 + 을/ㄹ까요? → 만드 + ㄹ까요? → <b>만들까요?</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('만드는')">🔊 만드는</button>
+    <button onclick="speakText('만듭시다')">🔊 만듭시다</button>
+    <button onclick="speakText('만듭니다')">🔊 만듭니다</button>
+    <button onclick="speakText('만들까요')">🔊 만들까요</button>
+  </div>
+
+  <h3>规则 2：ㄹ + (으)ㅁ / (으)려고 → 语法中的 으 脱落</h3>
+  <div class="step-box">
+    <p>만들다 + (으)면 → 만들 + 면 → <b>만들면</b></p>
+    <p>만들다 + (으)려고 → 만들 + 려고 → <b>만들려고</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('만들면')">🔊 만들면</button>
+    <button onclick="speakText('만들려고')">🔊 만들려고</button>
+  </div>
+</div>
+
+<h2 class="lesson-title">6. 르 不规则</h2>
+<div class="pronunciation-card">
+  <h3>规则</h3>
+  <p><b>르 + 아/어 → 르 变成 ㄹㄹ</b></p>
+
+  <div class="step-box">
+    <p>다르다 + 아서 → 다 + ㄹㄹ + 아서 → <b>달라서</b></p>
+  </div>
+
+  <div class="irregular-buttons">
+    <button onclick="speakText('달라서')">🔊 달라서</button>
+  </div>
+
+  <div class="warn-box">
+    <b>⚠ 不变的单词</b>
+    <p>따르다、치르다</p>
+  </div>
+</div>
+`;
+}
+
+const courseData = {
   pronunciation: {
-    title: "发音入门",
-    html: `
-      <div class="content-block">
-        <h3>韩语元音</h3>
-        <p>ㅏ = a，ㅓ = eo，ㅗ = o，ㅜ = u，ㅡ = eu，ㅣ = i</p >
-      </div>
-      <div class="content-block">
-        <h3>韩语辅音</h3>
-        <p>ㄱ = g/k，ㄴ = n，ㄷ = d/t，ㄹ = r/l，ㅁ = m，ㅂ = b/p，ㅅ = s，ㅇ = ng</p >
-      </div>
-    `
-  },
-
-  topik1: {
-    title: "TOPIK 1 高频词汇",
-    html: `
-      <table class="word-table">
-        <tr><th>韩语</th><th>中文</th><th>词性</th><th>例句</th></tr>
-        <tr><td>가다</td><td>去</td><td>动词</td><td>학교에 가요.</td></tr>
-        <tr><td>오다</td><td>来</td><td>动词</td><td>친구가 와요.</td></tr>
-        <tr><td>먹다</td><td>吃</td><td>动词</td><td>밥을 먹어요.</td></tr>
-        <tr><td>마시다</td><td>喝</td><td>动词</td><td>물을 마셔요.</td></tr>
-        <tr><td>보다</td><td>看</td><td>动词</td><td>영화를 봐요.</td></tr>
-      </table>
-    `
-  },
-
-  topik2: {
-    title: "TOPIK 2 核心语法",
-    html: `
-      <div class="content-block">
-        <h3>-고 있다</h3>
-        <p>表示动作正在进行，相当于“正在……”。</p >
-        <p>例：저는 한국어를 공부하고 있어요. 我正在学习韩语。</p >
-      </div>
-      <div class="content-block">
-        <h3>-아/어 보다</h3>
-        <p>表示尝试做某事。</p >
-        <p>例：한국 음식을 먹어 봤어요. 我尝试吃过韩国食物。</p >
-      </div>
-    `
-  },
-
-  grammar: {
-    title: "语法库",
-    html: `
-      <div class="content-block">
-        <h3>-고 싶다</h3>
-        <p>表示“想做某事”。</p >
-        <p>한국에 가고 싶어요. 我想去韩国。</p >
-      </div>
-      <div class="content-block">
-        <h3>-(으)ㄹ 수 있다</h3>
-        <p>表示“能够，可以”。</p >
-        <p>한국어를 할 수 있어요. 我会说韩语。</p >
-      </div>
-    `
-  },
-
-  honorific: {
-    title: "敬语系统",
-    html: `
-      <div class="content-block">
-        <h3>있다 / 없다 敬语</h3>
-        <p>있다：有 / 在 → 계시다</p >
-        <p>없다：没有 / 不在 → 안 계시다</p >
-        <p>例：교수님이 연구실에 계십니다. 教授在研究室。</p >
-      </div>
-      <div class="content-block">
-        <h3>주다 敬语</h3>
-        <p>주다 → 주시다：尊敬主语</p >
-        <p>드리다：尊敬接受动作的人</p >
-      </div>
-    `
-  },
-
-  particle: {
-    title: "助词学习",
-    html: `
-      <div class="content-block">
-        <h3>에</h3>
-        <p>表示地点、时间、方向、对象。</p >
-        <p>학교에 가요. 去学校。</p >
-        <p>월요일에 만나요. 星期一见。</p >
-      </div>
-      <div class="content-block">
-        <h3>에서</h3>
-        <p>表示动作发生的地点，或者“从某地出发”。</p >
-        <p>도서관에서 공부해요. 在图书馆学习。</p >
-      </div>
-    `
+    title: "发音入门课程",
+    html: buildPronunciationHTML()
   },
 
   irregular: {
     title: "特殊音变",
-    html: `
-      <div class="content-block">
-        <h3>ㄷ 不规则</h3>
-        <p>걷다 → 걸어요</p >
-        <p>묻다 → 물어요</p >
-      </div>
-      <div class="content-block">
-        <h3>ㅂ 不规则</h3>
-        <p>춥다 → 추워요</p >
-        <p>돕다 → 도와요</p >
-        <p>곱다 → 고와요</p >
-      </div>
-      <div class="content-block">
-        <h3>ㅎ 不规则</h3>
-        <p>어떻다 → 어때요</p >
-        <p>그렇다 → 그래요</p >
-      </div>
-    `
+    html: buildIrregularHTML()
   }
 };
 
 function openCourse(type){
-  document.getElementById("contentPage").style.display = "block";
-  document.getElementById("pageTitle").innerText = courses[type].title;
-  document.getElementById("pageContent").innerHTML = courses[type].html;
-  document.getElementById("contentPage").scrollIntoView({behavior:"smooth"});
+  closeSidebar();
+
+  if(!courseData[type]){
+    alert("这个模块内容正在准备中，先完成发音入门课程。");
+    return;
+  }
+  document.querySelector(".hero").style.display = "none";
+  document.querySelectorAll(".section").forEach(section=>{
+    if(section.id !== "coursePage"){
+      section.style.display = "none";
+    }
+  });
+
+  document.getElementById("coursePage").style.display = "block";
+  document.getElementById("courseTitle").innerText = courseData[type].title;
+  document.getElementById("courseContent").innerHTML = courseData[type].html;
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function showHome(){
-  document.getElementById("contentPage").style.display = "none";
+function backHome(){
+  document.querySelector(".hero").style.display = "grid";
+  document.querySelectorAll(".section").forEach(section=>{
+    section.style.display = "block";
+  });
+  document.getElementById("coursePage").style.display = "none";
   window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function speakText(text){
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ko-KR";
+  utterance.rate = 0.75;
+  utterance.pitch = 1;
+
+  const voices = speechSynthesis.getVoices();
+  const koreanVoice = voices.find(v => 
+    v.lang === "ko-KR" || v.lang.toLowerCase().includes("ko")
+  );
+
+  if(koreanVoice){
+    utterance.voice = koreanVoice;
+  }
+
+  speechSynthesis.speak(utterance);
 }
 
 </script>
 </body>
 </html>
-<!-- HanBridge Launch V2.1 -->
